@@ -1,0 +1,303 @@
+/*
+ * Catppuccin Macchiato theme for Reveal.js
+ * Based on Catppuccin color palette
+ */
+
+:root {
+  /* Catppuccin Macchiato Colors */
+  --ctp-base: #24273a;
+  --ctp-surface0: #363a4f;
+  --ctp-surface1: #494d64;
+  --ctp-surface2: #5b6078;
+  --ctp-overlay0: #6e738d;
+  --ctp-overlay1: #8087a2;
+  --ctp-text: #cad3f5;
+  --ctp-subtext1: #b8c0e0;
+  --ctp-subtext0: #a5adcb;
+  --ctp-blue: #8aadf4;
+  --ctp-lavender: #b7bdf8;
+  --ctp-mauve: #c6a0f6;
+  --ctp-green: #a6da95;
+  --ctp-yellow: #eed49f;
+  --ctp-peach: #f5a97f;
+  --ctp-red: #ed8796;
+}
+
+.reveal {
+  font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--ctp-text);
+}
+
+.reveal .slides section {
+  line-height: 1.3;
+  font-weight: inherit;
+}
+
+/* Background */
+.reveal .slides {
+  background: linear-gradient(135deg, var(--ctp-base) 0%, #1e2030 100%);
+}
+
+/* Headings */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  margin: 0 0 20px 0;
+  color: var(--ctp-blue);
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  text-shadow: none;
+  word-wrap: break-word;
+}
+
+.reveal h1 {
+  font-size: 2.5em;
+  color: var(--ctp-mauve);
+  text-shadow: 0 0 30px rgba(198, 160, 246, 0.3);
+}
+
+.reveal h2 {
+  font-size: 1.8em;
+  color: var(--ctp-lavender);
+  margin-bottom: 30px;
+}
+
+.reveal h3 {
+  font-size: 1.3em;
+  color: var(--ctp-blue);
+}
+
+/* Text and paragraphs */
+.reveal p {
+  margin: 20px 0;
+  line-height: 1.4;
+  color: var(--ctp-text);
+}
+
+.reveal em {
+  color: var(--ctp-subtext1);
+  font-style: italic;
+}
+
+.reveal strong {
+  color: var(--ctp-peach);
+  font-weight: 600;
+}
+
+/* Links */
+.reveal a {
+  color: var(--ctp-blue);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.reveal a:hover {
+  color: var(--ctp-lavender);
+  text-shadow: 0 0 10px rgba(183, 189, 248, 0.4);
+}
+
+/* Lists */
+.reveal ul,
+.reveal ol {
+  margin-left: 1em;
+}
+
+.reveal ul li,
+.reveal ol li {
+  margin-bottom: 0.5em;
+  color: var(--ctp-text);
+}
+
+.reveal ul li::marker {
+  color: var(--ctp-blue);
+}
+
+/* Code */
+.reveal code {
+  font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
+  color: var(--ctp-green);
+  background: var(--ctp-surface0);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.reveal pre {
+  display: block;
+  position: relative;
+  width: 90%;
+  margin: 20px auto;
+  text-align: left;
+  font-size: 0.55em;
+  font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
+  line-height: 1.4;
+  word-wrap: break-word;
+  background: var(--ctp-surface0);
+  border: 1px solid var(--ctp-surface1);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.reveal pre code {
+  display: block;
+  padding: 5px;
+  overflow: auto;
+  max-height: 400px;
+  word-wrap: normal;
+  background: transparent;
+  color: var(--ctp-text);
+}
+
+/* Blockquotes */
+.reveal blockquote {
+  display: block;
+  position: relative;
+  width: 90%;
+  margin: 20px auto;
+  padding: 20px;
+  background: var(--ctp-surface0);
+  border-left: 4px solid var(--ctp-mauve);
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.reveal blockquote p {
+  color: var(--ctp-text);
+  font-style: italic;
+  margin: 0;
+}
+
+.reveal blockquote p:first-child::before {
+  content: "\201C";
+  color: var(--ctp-mauve);
+  font-size: 2em;
+  line-height: 0.1em;
+  margin-right: 0.25em;
+  vertical-align: -0.4em;
+}
+
+/* Tables */
+.reveal table th,
+.reveal table td {
+  text-align: left;
+  padding: 0.6em 0.8em;
+  border-bottom: 1px solid var(--ctp-surface1);
+  color: var(--ctp-text);
+}
+
+.reveal table th {
+  background: var(--ctp-surface0);
+  color: var(--ctp-blue);
+  font-weight: 600;
+}
+
+.reveal table tbody tr:hover {
+  background: rgba(54, 58, 79, 0.3);
+}
+
+/* Progress bar */
+.reveal .progress {
+  height: 4px;
+  background: var(--ctp-surface0);
+}
+
+.reveal .progress span {
+  background: linear-gradient(90deg, var(--ctp-blue), var(--ctp-mauve));
+  transition: width 800ms cubic-bezier(0.26, 0.86, 0.44, 0.985);
+}
+
+/* Controls */
+.reveal .controls {
+  color: var(--ctp-blue);
+  opacity: 0.7;
+}
+
+.reveal .controls .controls-arrow:before,
+.reveal .controls .controls-arrow:after {
+  background-color: currentColor;
+}
+
+.reveal .controls:hover {
+  opacity: 1;
+}
+
+/* Slide number */
+.reveal .slide-number {
+  color: var(--ctp-subtext1);
+  background: var(--ctp-surface0);
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--ctp-surface1);
+}
+
+/* Custom classes for emphasis */
+.reveal .accent-blue {
+  color: var(--ctp-blue);
+}
+
+.reveal .accent-mauve {
+  color: var(--ctp-mauve);
+}
+
+.reveal .accent-green {
+  color: var(--ctp-green);
+}
+
+.reveal .subtitle {
+  color: var(--ctp-subtext1);
+  font-size: 0.8em;
+  margin-top: 10px;
+}
+
+/* Animation enhancements */
+.reveal .slides section.present {
+  animation: slideInFromRight 0.6s ease-out;
+}
+
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Speaker notes styling */
+.reveal aside.notes {
+  color: var(--ctp-text);
+  background: var(--ctp-surface0);
+  border: 1px solid var(--ctp-surface1);
+}
+
+/* Print styling */
+@media print {
+  .reveal {
+    background: white;
+  }
+  
+  .reveal h1,
+  .reveal h2,
+  .reveal h3,
+  .reveal p,
+  .reveal li {
+    color: #333 !important;
+  }
+  
+  .reveal pre,
+  .reveal blockquote {
+    background: #f5f5f5 !important;
+    border-color: #ddd !important;
+  }
+}

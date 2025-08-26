@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Model Context Protocol (MCP)</title>
+
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/black.css" id="theme">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/highlight/monokai.css">
+		<link rel="stylesheet" href="css/catppuccin-theme.css">
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+				<!-- Title Slide -->
+				<section data-markdown>
+					<textarea data-template>
+						# Model Context Protocol
+						## Building AI-Augmented Development Workflows
+						
+						*For Senior Engineers*
+						
+						---
+						
+						August 26, 2025
+					</textarea>
+				</section>
+
+				<!-- What is MCP? -->
+				<section data-markdown>
+					<textarea data-template>
+						## What is MCP?
+						
+						> **Model Context Protocol**: A standard for connecting AI assistants with external data sources and tools
+						
+						- Protocol for AI agent extensibility
+						- Secure, controlled access to resources
+						- Standardized interface between clients and servers
+						
+						Note: Think of it as REST API for AI tools - standardized way for AI to interact with external systems
+					</textarea>
+				</section>
+
+				<!-- The Problem -->
+				<section data-markdown>
+					<textarea data-template>
+						## The Problem We're Solving
+						
+						**Before MCP:**
+						- AI assistants trapped in their training data
+						- Manual copy-paste workflows
+						- Limited real-time information access
+						- Each integration is custom-built
+						
+						**With MCP:**
+						- Dynamic access to live data
+						- Standardized tool interfaces
+						- Secure, controlled permissions
+						- Reusable server components
+					</textarea>
+				</section>
+
+				<!-- Architecture Overview -->
+				<section data-markdown>
+					<textarea data-template>
+						## MCP Architecture
+						
+						```
+						┌─────────────┐    MCP Protocol    ┌─────────────┐
+						│             │◄──────────────────►│             │
+						│ MCP Client  │                    │ MCP Server  │
+						│ (Claude)    │                    │ (Your Tool) │
+						│             │                    │             │
+						└─────────────┘                    └─────────────┘
+						```
+						
+						- **Client**: AI assistant (Claude Desktop, etc.)
+						- **Server**: Your application exposing tools/resources  
+						- **Protocol**: JSON-RPC over stdio/HTTP
+					</textarea>
+				</section>
+
+				<!-- Core Concepts -->
+				<section data-markdown>
+					<textarea data-template>
+						## Core MCP Concepts
+						
+						**Resources**
+						- Read-only data (files, API responses, databases)
+						- URI-based addressing (`file://`, `db://`)
+						
+						**Tools** 
+						- Actions the AI can perform
+						- Function calls with parameters and return values
+						
+						**Prompts**
+						- Reusable prompt templates
+						- Dynamic context injection
+					</textarea>
+				</section>
+
+				<!-- Simple MCP Server Example -->
+				<section data-markdown>
+					<textarea data-template>
+						## Building an MCP Server
+						
+						```typescript
+						import { Server } from "@modelcontextprotocol/sdk/server/index.js";
+						import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+						
+						const server = new Server(
+						  { name: "weather-server", version: "1.0.0" },
+						  { capabilities: { tools: {} } }
+						);
+						
+						// Register a tool
+						server.setRequestHandler(ListToolsRequestSchema, async () => ({
+						  tools: [{
+						    name: "get_weather",
+						    description: "Get current weather for a location",
+						    inputSchema: {
+						      type: "object",
+						      properties: {
+						        location: { type: "string", description: "City name" }
+						      }
+						    }
+						  }]
+						}));
+						```
+					</textarea>
+				</section>
+
+				<!-- Tool Implementation -->
+				<section data-markdown>
+					<textarea data-template>
+						## Implementing Tools
+						
+						```typescript
+						server.setRequestHandler(CallToolRequestSchema, async (request) => {
+						  if (request.params.name === "get_weather") {
+						    const { location } = request.params.arguments;
+						    
+						    // Call weather API
+						    const response = await fetch(
+						      `https://api.weather.com/v1/current?location=${location}`
+						    );
+						    const data = await response.json();
+						    
+						    return {
+						      content: [{
+						        type: "text",
+						        text: `Weather in ${location}: ${data.temperature}°F, ${data.description}`
+						      }]
+						    };
+						  }
+						  
+						  throw new Error("Unknown tool");
+						});
+						```
+					</textarea>
+				</section>
+
+				<!-- Client Integration -->
+				<section data-markdown>
+					<textarea data-template>
+						## Client Integration
+						
+						**Claude Desktop Configuration**
+						```json
+						{
+						  "mcpServers": {
+						    "weather": {
+						      "command": "node",
+						      "args": ["path/to/weather-server.js"],
+						      "env": {
+						        "API_KEY": "your-weather-api-key"
+						      }
+						    }
+						  }
+						}
+						```
+						
+						**Result**: Claude can now access real-time weather data in conversations
+					</textarea>
+				</section>
+
+				<!-- Security Considerations -->
+				<section data-markdown>
+					<textarea data-template>
+						## Security & Best Practices
+						
+						**Security Model**
+						- Servers run in isolated processes
+						- No direct file system access by default
+						- Environment-based configuration
+						- Explicit permission model
+						
+						**Best Practices**
+						- Validate all inputs
+						- Use environment variables for secrets
+						- Implement proper error handling
+						- Log security-relevant events
+						
+						Note: MCP servers have controlled access - they can't arbitrarily access your system
+					</textarea>
+				</section>
+
+				<!-- Real-World Applications -->
+				<section data-markdown>
+					<textarea data-template>
+						## Real-World Applications
+						
+						**Development Tools**
+						- Code analysis and refactoring
+						- Database queries and migrations
+						- API testing and documentation
+						
+						**Business Integration** 
+						- CRM data access
+						- Analytics and reporting
+						- Customer support systems
+						
+						**Infrastructure**
+						- Cloud resource management
+						- Monitoring and alerting
+						- Deployment automation
+					</textarea>
+				</section>
+
+				<!-- Implementation Patterns -->
+				<section data-markdown>
+					<textarea data-template>
+						## Common Implementation Patterns
+						
+						**Resource-Based Servers**
+						- Expose existing APIs as MCP resources
+						- Database query interfaces
+						- File system access (controlled)
+						
+						**Tool-Based Servers**
+						- Action-oriented functionality
+						- External service integrations
+						- Workflow automation
+						
+						**Hybrid Servers**
+						- Combine resources and tools
+						- Context-aware operations
+					</textarea>
+				</section>
+
+				<!-- Future Implications -->
+				<section data-markdown>
+					<textarea data-template>
+						## The Future of AI Development
+						
+						**Emerging Patterns**
+						- AI-first API design
+						- Composable intelligence systems
+						- Standard tool ecosystems
+						
+						**For Senior Engineers**
+						- New architectural considerations
+						- Security paradigm shifts  
+						- Integration complexity management
+						- Performance optimization for AI workflows
+						
+						Note: MCP is positioning itself as the standard - early adoption gives competitive advantage
+					</textarea>
+				</section>
+
+				<!-- Getting Started -->
+				<section data-markdown>
+					<textarea data-template>
+						## Getting Started
+						
+						**1. Try Claude Desktop**
+						- Download and install
+						- Configure simple MCP server
+						- Experiment with tool interactions
+						
+						**2. Build Your First Server**
+						```bash
+						npm create @modelcontextprotocol/server my-server
+						```
+						
+						**3. Resources**
+						- Documentation: [modelcontextprotocol.io](https://modelcontextprotocol.io)
+						- Complete course: [mcp.holt.courses](https://mcp.holt.courses)
+						- Example servers: GitHub MCP organization
+					</textarea>
+				</section>
+
+				<!-- Q&A -->
+				<section data-markdown>
+					<textarea data-template>
+						# Questions?
+						
+						**Key Takeaways**
+						- MCP standardizes AI tool integration
+						- Security-first architecture
+						- Massive potential for workflow automation
+						- Early adoption opportunity
+						
+						---
+						
+						**Resources**: 
+						- [modelcontextprotocol.io](https://modelcontextprotocol.io)
+						- [mcp.holt.courses](https://mcp.holt.courses)
+					</textarea>
+				</section>
+			</div>
+		</div>
+
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/notes/notes.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/markdown/markdown.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/highlight/highlight.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				transition: 'slide',
+				transitionSpeed: 'default',
+				backgroundTransition: 'fade',
+				plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
+			});
+		</script>
+	</body>
+</html>
